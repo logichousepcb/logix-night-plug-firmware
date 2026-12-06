@@ -146,5 +146,17 @@ dump contains the WiFi and MQTT passwords**: it is git-ignored and must not be p
   triple (night light on), with no miscounts.
 - **Self-update confirmed:** the plain `firmware.bin` was uploaded to `/update`. Both outlets
   (on) and the light (on, brightness 60) came back after the restart.
+- **Second plug, `Dual Nightlight 1` (192.168.22.6, MAC `84:0D:8E:4B:26:F2`), 2026-12-06.**
+  It ran Tasmota **8.1.0.2** (core 2.6.1, built 2019-12-30) as module *Sonoff Basic* (one
+  power device), with 548 KB free. No backup was kept, at the owner's request. Its settings
+  were decoded in memory only, to check the layout: the same text pool as 10.0.0 (SSID at
+  index 4, MQTT port at `0xEFC`, friendly names at 44/45, version `0x08010002`). Firmware
+  1.0.1 accepts 8.x, which 1.0.0 didn't.
+  Core 2.6.1 takes no gzip, and Tasmota 8.1 refuses foreign images unless the compatibility
+  check is off, so the install was `SetOption78 1`, then the plain `firmware.bin` (SHA-256
+  `b135dda1…338947f6`) to `/u2`. The first boot imported the 8.1.0 settings from `0xF4000`:
+  WiFi `ESP`, the name `Dual Nightlight 1` (hostname `dual-nightlight-1`), outlet 1 on, outlet 2
+  off. Outlet 2 and the light (PWM 80/1023 at brightness 80) were exercised over the API.
+  Its MQTT broker `192.168.1.115` doesn't answer (it didn't under Tasmota either).
 - **Open:** which physical outlet is outlet 1 (GPIO12). Plug a lamp into one outlet and press
   the button once to find out. If it matters, rename the outlets on the Settings page.

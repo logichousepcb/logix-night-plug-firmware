@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "1.0.0"
+#define FW_VERSION "1.0.1"
 // Logix device contract (LogixDIY Home Assistant integration)
 #define LOGIX_MANUFACTURER "Logix"
 #define LOGIX_MODEL "logixnightplug"

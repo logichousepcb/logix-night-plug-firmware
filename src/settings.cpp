@@ -44,8 +44,8 @@ String checkName(const String &n) {
 //
 // Two layouts are known:
 // - 6.x / 7.x: fixed char arrays. Offsets confirmed on the AWP04L's 7.2.0 config dump.
-// - 9.x - 14.x: a NUL-separated text pool. Offsets confirmed on this plug's 10.0.0 dump
-//   (DEVICE.md §9) and on 11.1.0 and 12.0.2 dumps of the other Logix devices.
+// - 8.x - 14.x: a NUL-separated text pool. Offsets confirmed on the 8.1.0.2 and 10.0.0 dumps of
+//   two of these plugs (DEVICE.md §9) and on 11.1.0 and 12.0.2 dumps of the other Logix devices.
 // The numeric fields used here (save_flag, version, power) sit at the same offsets in both.
 // (Extended from the Logix Motion Switch firmware with the second friendly name.)
 const uint32_t TASMOTA_FIRST_SECTOR = 0xF4, TASMOTA_LAST_SECTOR = 0xFB;
@@ -59,7 +59,7 @@ const size_t T7_SSID1 = 0x0A1, T7_PWD1 = 0x0E3;           // char[33], char[65]
 const size_t T7_MQTT_HOST = 0x1E9, T7_MQTT_PORT = 0x20A;  // char[33], uint16
 const size_t T7_MQTT_USER = 0x22D, T7_MQTT_PWD = 0x24E;   // char[33] each
 const size_t T7_FRIENDLY_NAME1 = 0x3AC;                   // char[4][33]
-// 9.x - 14.x text pool
+// 8.x - 14.x text pool
 const size_t T_TEXT_POOL = 0x017, T_TEXT_POOL_LEN = 699;
 const size_t T_MQTT_PORT = 0xEFC;  // uint16
 // Text pool order (SettingsTextIndex)
@@ -144,7 +144,7 @@ bool parseTasmota(const uint8_t *b, TasmotaImport &out) {
   uint32_t version = u32(b, T_VERSION);
   uint8_t major = version >> 24;
   bool fixed = major == 6 || major == 7;
-  if (u16(b, 2) != TASMOTA_SIZE || !(fixed || (major >= 9 && major <= 14))) return false;
+  if (u16(b, 2) != TASMOTA_SIZE || !(fixed || (major >= 8 && major <= 14))) return false;
 
   out = {};
   out.version = version;
