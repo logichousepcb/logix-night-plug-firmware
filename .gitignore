@@ -1,0 +1,4 @@
+.pio/
+.vscode/
+# Tasmota config dump: holds the WiFi and MQTT passwords
+backup/
